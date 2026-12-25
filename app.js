@@ -16,6 +16,7 @@ const controls={
  passives:[["vcc","Tension d'entrée","V",1,24,.5],["rb","Résistance R1","kΩ",.1,100,.1],["rc","Résistance R2","kΩ",.1,100,.1],["load","Charge RL","kΩ",.1,100,.1],["cap","Capacité C","µF",.1,100,.1]]
 };
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
+let scopeRAF=0,scopeLast=0,scopeTime=0,scopeRunning=true;
 function calculate(){return window.ElectronicsPhysics.solve(state.kind,state.experiment,state.values)}
 function setView(view){
  state.view=view;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
@@ -38,7 +39,7 @@ function renderLab(){
  $("#taskText").textContent=state.kind==="bjt"?"Faites varier le courant de base et observez la transition entre blocage, régime actif et saturation.":state.kind==="mosfet"?"Augmentez progressivement VGS et repérez la tension de seuil puis la région ohmique.":"Modifiez le rapport cyclique ou les paramètres du circuit et observez l'évolution de la sortie.";
  $("#circuitCaption").textContent=state.kind==="bjt"?"Montage transistor bipolaire · NPN":state.kind==="mosfet"?"Montage de commande · NMOS":state.kind==="power"?(state.experiment==="hbridge"?"Pont en H · commande bidirectionnelle":state.experiment.toUpperCase()+" · convertisseur DC-DC"):state.kind==="signals"?"Filtre analogique · réponse fréquentielle":"Réseau résistif · diviseur chargé";
  $("#circuitRef").textContent="REF. "+state.kind.toUpperCase()+"-"+state.experiment.toUpperCase();
- drawCircuit();renderCharacteristics();updateSimulation();
+ drawCircuit();renderCharacteristics();updateSimulation();wireProbeControls();startScopeAnimation();
 }
 function drawCircuit(){
  const s=$("#circuitSvg");const common='<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#35e0bd"/></marker></defs>';
@@ -50,7 +51,35 @@ function drawCircuit(){
  else if(state.kind==="power")body='<g '+wire+'><path d="M100 65H600V260H100Z M100 65V110M100 210V260M600 65V110M600 210V260"/></g><g '+comp+'><path d="M270 95L300 130L270 165Z M270 190L300 225L270 260Z"/><path d="M420 95L390 130L420 165Z M420 190L390 225L420 260Z"/></g><g '+wire+'><path d="M300 130H390M300 225H390M345 130V225"/></g><g fill="#9eb3c2" font-size="12" font-family="DM Mono"><text x="75" y="45">VIN</text><text x="335" y="112">SW</text><text x="615" y="165">VOUT</text><text x="260" y="290">PWM / COMMUTATION</text></g><path d="M110 130H250M440 130H570" stroke="#35e0bd" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>';
  else body='<g '+wire+'><path d="M100 70H570V255H100Z M100 70V255"/></g><g '+comp+'><path d="M275 70V105L260 115L290 130L260 145L290 160L260 175L275 185V255"/><path d="M430 70V110M415 110H445M415 120H445M430 120V255"/></g><g fill="#9eb3c2" font-size="12" font-family="DM Mono"><text x="75" y="48">VIN</text><text x="300" y="120">R1</text><text x="450" y="105">C</text><text x="585" y="165">VOUT</text><text x="75" y="280">GND</text></g><path d="M125 155H240M310 155H410M450 155H545" stroke="#35e0bd" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arr)"/>';
  s.innerHTML=common+body;
+ const flow=state.kind==="bjt"?"M120 55 H290 V90 H340":state.kind==="mosfet"?"M120 55 H470 V115 H350":state.kind==="power"?"M100 65 H270 L300 130 H390 H600":"M100 70 H275 V105 H430 H570";
+ s.insertAdjacentHTML("beforeend",'<path class="current-flow" d="'+flow+'" fill="none" stroke="#35e0bd" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 13"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.1s" repeatCount="indefinite"/></path><circle class="live-node" r="5" fill="#35e0bd"><animateMotion dur="2.8s" repeatCount="indefinite" path="'+flow+'"/></circle><circle class="live-node live-node-b" r="3.5" fill="#f5b85b"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="'+flow+'"/></circle>');
 }
+function wireProbeControls(){
+ const box=$("#probeToolbar");if(!box)return;
+ const read=$("#probeReadout");
+ box.querySelectorAll("[data-probe]").forEach(btn=>btn.onclick=()=>{
+  const r=calculate(),p=btn.dataset.probe;let value=0,label="";
+  if(p==="input"){value=state.values.vcc;label="Entrée / alimentation";}
+  else if(p==="ground"){value=0;label="Masse de référence";}
+  else {value=state.kind==="bjt"?(r.vals.vc??0):state.kind==="mosfet"?(r.vals.vds??0):state.kind==="power"?(r.vals.vo??0):(r.vals.vo??state.values.vcc*(r.vals.gain??1));label="Nœud de sortie / charge";}
+  read.innerHTML='<b>'+fmt(value,4)+' V</b><span>'+label+'</span>';
+  box.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+ });
+}
+function startScopeAnimation(){
+ if(scopeRAF)cancelAnimationFrame(scopeRAF);
+ scopeLast=0;
+ const button=$("#scopeRun");
+ if(button){button.textContent=scopeRunning?"Ⅱ PAUSE":"▶ REPRENDRE";button.onclick=()=>{scopeRunning=!scopeRunning;button.textContent=scopeRunning?"Ⅱ PAUSE":"▶ REPRENDRE";if(scopeRunning)startScopeAnimation();else if(scopeRAF)cancelAnimationFrame(scopeRAF)}}
+ const tick=now=>{
+  if(!scopeRunning){scopeRAF=0;return}
+  if(!scopeLast)scopeLast=now;
+  const dt=Math.min(.05,(now-scopeLast)/1000);scopeLast=now;scopeTime+=dt;
+  drawScope();scopeRAF=requestAnimationFrame(tick);
+ };
+ if(scopeRunning)scopeRAF=requestAnimationFrame(tick);
+}
+
 function updateSimulation(){
  const r=calculate();$("#meterGrid").innerHTML=r.meters.map(m=>'<div class="meter"><small>'+m[0]+'</small><b>'+m[1]+'</b><span>'+m[2]+'</span></div>').join("");
  $("#equationContent").innerHTML=r.formula.map(f=>'<div class="equation-item"><small>'+f[0]+'</small><b>'+f[1]+'</b><p>Résultat : '+f[2]+'</p></div>').join("");
@@ -67,7 +96,7 @@ function drawScope(){
  ctx.strokeStyle="#21394b";ctx.lineWidth=1;
  for(let x=0;x<=w;x+=w/10){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
  for(let y=0;y<=h;y+=h/8){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
- const cycles=4,phase=x=>x/w*cycles*2*Math.PI,amp=Math.min(1,Math.max(.05,v.vcc/24));
+ const cycles=4,phase=x=>x/w*cycles*2*Math.PI+scopeTime*2*Math.PI*(v.frequency||1000)/1000,amp=Math.min(1,Math.max(.05,v.vcc/24));
  function inputAt(x){
   const t=phase(x),mode=state.kind==="power"?"pwm":state.kind==="mosfet"?"pwm":"sine";
   if(mode==="pwm"){const period=2*Math.PI, p=(t%period)/period;return p<v.duty/100?1:-.08}
