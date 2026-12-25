@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - name: Verify simulation models
-        run: node tests/physics.test.cjs
+        run: node tests/physics.test.cjs && node tests/spice.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
