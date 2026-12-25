@@ -16,6 +16,10 @@ The shared physics module uses SI units internally and exposes transparent first
 - Guided learning, engineering challenges and fault-diagnosis exercises.
 - 2D PCB workbench: grid-based component placement, manual orthogonal copper tracks, undo and JSON layout export.
 
+## SPICE-like DC solver
+
+The SPICE workbench includes a modified nodal analysis (MNA) operating-point solver for resistors, independent DC voltage/current sources and Shockley diodes. Diode operating points are solved iteratively with Newton-Raphson. Supported syntax: `Rname n+ n- value`, `Vname n+ n- value`, `Iname n+ n- value`, `Dname n+ n- model`, `.model name D(IS=... N=...)`, `.op`. Engineering suffixes include `k`, `meg`, `m`, `u`, `n` and `p`. This is an educational DC subset, not a complete SPICE engine: transient/AC analyses, BJT/MOSFET compact models, dependent sources, subcircuits and convergence controls are not implemented.
+
 ## Run locally
 Open `index.html` in a modern browser. No build step or backend is required. The application loads `physics.js` before `app.js`.
 
@@ -24,6 +28,7 @@ Run the built-in model checks with Node.js (no third-party packages):
 
 ```bash
 node tests/physics.test.cjs
+node tests/spice.test.cjs
 ```
 
 The regression suite currently exercises 23 experiment configurations and checks finite outputs plus Buck, Boost and divider invariants. It verifies numerical consistency, not laboratory-grade accuracy.
@@ -31,4 +36,4 @@ The regression suite currently exercises 23 experiment configurations and checks
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
 
-> Educational models are intentionally simplified. Values are calculated in-browser and are not a substitute for a validated SPICE simulation or laboratory measurements. Automatic PCB routing, design-rule checking (DRC), Gerber manufacturing export, 3D board inspection and full SPICE solving are not implemented. The PCB module currently provides manual 2D placement and track drawing only.
+> Educational models are intentionally simplified. Values are calculated in-browser and are not a substitute for a validated SPICE simulation or laboratory measurements. Automatic PCB routing, design-rule checking (DRC), Gerber manufacturing export and 3D board inspection are not implemented. The PCB module currently provides manual 2D placement and track drawing only. The SPICE-like solver is limited to DC operating-point analysis as documented above.
