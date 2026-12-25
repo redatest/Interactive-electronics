@@ -7,3 +7,19 @@
 /* 2D PCB workbench */
 .pcb-toolbar{padding:14px 16px;margin-bottom:14px}.pcb-tools{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.pcb-tools label{font-size:9px;color:var(--muted);display:flex;flex-direction:column;gap:5px}.pcb-tools select{background:#17283a;color:#d5e0e7;border:1px solid #30465a;border-radius:4px;padding:9px;font-size:10px}.pcb-tools .btn{font-size:9px;padding:9px 11px}.pcb-status{font:9px var(--mono);color:var(--mint);margin-top:12px}.pcb-canvas-wrap{padding:12px;background:#091521;overflow:auto}.pcb-canvas-wrap canvas{width:100%;height:auto;display:block;border:1px solid #294257;border-radius:3px;cursor:crosshair}.pcb-legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 16px;color:var(--muted);font-size:9px}.pcb-legend>span:last-child{margin-left:auto;font-family:var(--mono);color:var(--mint)}.pcb-swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pcb-swatch.pad{background:#d6c18c}.pcb-swatch.track{background:#35e0bd}.pcb-swatch.silk{background:#d8e3e9}.pcb-disclaimer{font-size:9px;line-height:1.7;color:var(--muted);padding:12px 2px}
 @media(max-width:520px){.pcb-tools{align-items:stretch}.pcb-tools .btn{flex:1;justify-content:center}.pcb-legend{gap:9px}.pcb-legend>span:last-child{margin-left:0}}
+
+/* SPICE DC workbench */
+.spice-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:15px;align-items:start}
+.spice-pad{padding:16px}.spice-pad label{display:block;font-size:10px;color:var(--muted);margin-bottom:8px}
+.spice-pad textarea{width:100%;min-height:260px;resize:vertical;background:#091521;color:#cde3ec;border:1px solid #294257;border-radius:5px;padding:14px;font:12px/1.75 var(--mono);tab-size:2}
+.spice-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.spice-actions .btn{font-size:9px}
+.spice-help,.spice-foot{font-size:9px;line-height:1.7;color:var(--muted);margin:12px 0 0}
+.spice-output{padding:16px}.spice-output>p{font-size:10px;color:var(--muted);line-height:1.8}.spice-output h3{font-size:11px;margin:2px 0 10px;color:var(--text)}
+.spice-table{border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+.spice-table>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);font:10px var(--mono)}
+.spice-table>div:last-child{border-bottom:0}.spice-table b{color:var(--text);font-weight:500}.spice-table span{text-align:right;color:var(--mint);font-variant-numeric:tabular-nums}
+.spice-branch>div{grid-template-columns:.8fr 1fr 1fr 1fr}.spice-branch .spice-head{background:var(--panel2);color:var(--muted);font-size:8px}
+.spice-branch .spice-head span{text-align:right}.spice-status{font:8px var(--mono);color:var(--amber)}.spice-status.ok{color:var(--mint)}
+.spice-error{color:#ff9b82!important;border:1px solid #a34f4144;background:#a34f4114;padding:12px;border-radius:4px}
+.spice-scope-note{padding:16px;margin-top:15px}.spice-scope-note .generic-grid{margin-top:13px}
+@media(max-width:850px){.spice-layout{grid-template-columns:1fr}}@media(max-width:520px){.spice-pad{padding:12px}.spice-actions .btn{flex:1;justify-content:center}.spice-branch>div{font-size:8px;padding:8px 6px;gap:4px}}
