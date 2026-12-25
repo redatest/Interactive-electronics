@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f"><meta name="description" content="Interactive Electronics Laboratory — laboratoire virtuel d'électronique, simulations, mesures et expériences guidées.">
+<title>Interactive Electronics Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#" aria-label="Interactive Electronics">
+    <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h8l5-10 7 20 5-10h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/></svg></span>
+    <span><b>INTERACTIVE</b><small>ELECTRONICS LAB</small></span>
+  </a>
+  <div class="workspace-tag"><span class="live-dot"></span> LABORATOIRE EN LIGNE</div>
+  <nav class="main-nav">
+    <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Vue générale</button>
+    <div class="nav-label">LABORATOIRES</div>
+    <button class="nav-item" data-view="bjt"><span class="nav-icon">◉</span> Transistor BJT <span class="nav-count">06</span></button>
+    <button class="nav-item" data-view="mosfet"><span class="nav-icon">▤</span> MOSFET <span class="nav-count">05</span></button>
+    <button class="nav-item" data-view="power"><span class="nav-icon">ϟ</span> Électronique de puissance</button>
+    <button class="nav-item" data-view="signals"><span class="nav-icon">∿</span> Signaux & filtres</button>
+    <button class="nav-item" data-view="passives"><span class="nav-icon">⌁</span> Composants passifs</button>
+    <div class="nav-label">ATELIER</div>
+    <button class="nav-item" data-view="instruments"><span class="nav-icon">⌗</span> Instruments de mesure</button>
+    <button class="nav-item" data-view="troubleshoot"><span class="nav-icon">⌕</span> Diagnostic de pannes</button>
+    <button class="nav-item" data-view="pcb"><span class="nav-icon">▦</span> Atelier PCB <span class="soon">BETA</span></button>
+    <div class="nav-label">APPRENTISSAGE</div>
+    <button class="nav-item" data-view="guided"><span class="nav-icon">◎</span> Parcours guidés</button>
+    <button class="nav-item" data-view="challenges"><span class="nav-icon">◇</span> Défis techniques</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="profile-chip"><div class="avatar">EL</div><div><b>Mode laboratoire</b><small>Session locale · hors ligne*</small></div><span class="status-pill">ACTIF</span></div><small class="side-note">*Les simulations fonctionnent dans le navigateur.</small></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div class="crumb"><span>LABORATOIRE</span><i>/</i><b id="crumbCurrent">Vue générale</b></div><div class="top-actions"><div class="system-state"><span class="live-dot"></span> MOTEUR DE SIMULATION PRÊT</div><button class="icon-btn" id="themeToggle" title="Changer de thème">◐</button><button class="icon-btn mobile-menu" id="menuToggle" title="Menu">☰</button><div class="lang-switch">FR <span>⌄</span></div></div></header>
+<section class="page" id="overviewView">
+  <div class="hero"><div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> VIRTUAL ENGINEERING ENVIRONMENT · V 1.0</div><h1>Comprendre.<br><em>Expérimenter.</em> Maîtriser.</h1><p>Un laboratoire d'électronique interactif pour explorer les composants, construire des circuits et comprendre les phénomènes électriques par l'expérience.</p><div class="hero-actions"><button class="btn btn-primary" data-go="bjt">Ouvrir le laboratoire <span>↗</span></button><button class="btn btn-quiet" data-go="guided">Commencer un parcours <span>→</span></button></div></div><div class="hero-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-chip"><div class="chip-top"><span>Q1</span><span class="chip-led"></span></div><svg viewBox="0 0 240 180"><path d="M120 18v42m0 0L78 102m42-42 42 42M78 102v44m84-44v44M78 124h-30m114 0h30" stroke="#9db6c9" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M120 60l-2 42m-40 0 28-8-6 8 6 8m-6-8 20 0" stroke="#35e0bd" stroke-width="2.5" fill="none"/><circle cx="120" cy="60" r="4" fill="#35e0bd"/><circle cx="78" cy="102" r="4" fill="#35e0bd"/><circle cx="162" cy="102" r="4" fill="#35e0bd"/></svg><div class="chip-bottom"><span>NPN · BC547</span><span class="mono">ACTIVE</span></div></div><div class="float-label label-vcc">VCC <b>12.0 V</b></div><div class="float-label label-ic">I<sub>C</sub> <b>24.6 mA</b></div><div class="float-label label-wave"><span class="wave-mini">∿∿∿</span> SIGNAL LIVE</div><div class="hero-grid"></div></div></div>
+  <div class="section-heading"><div><div class="eyebrow">ENVIRONNEMENT DE TRAVAIL</div><h2>Votre laboratoire</h2><p>Choisissez un domaine pour commencer une expérience.</p></div><span class="section-meta">11 MODULES · 40+ EXPÉRIENCES PRÉVUES</span></div>
+  <div class="module-grid">
+    <button class="module-card featured" data-go="bjt"><div class="module-top"><span class="module-symbol">Q</span><span class="module-arrow">↗</span></div><div class="module-kicker">SEMICONDUCTEURS · 06 EXPÉRIENCES</div><h3>Transistor BJT</h3><p>Polarisation, commutation, amplification et caractéristiques statiques.</p><div class="module-bottom"><span>Ouvrir le banc</span><span class="mini-line"></span></div></button>
+    <button class="module-card" data-go="mosfet"><div class="module-top"><span class="module-symbol">▤</span><span class="module-arrow">↗</span></div><div class="module-kicker">SEMICONDUCTEURS · 05 EXPÉRIENCES</div><h3>MOSFET</h3><p>Canal, régions de fonctionnement, commande et pertes.</p><div class="module-bottom"><span>Ouvrir le banc</span><span class="mini-line"></span></div></button>
+    <button class="module-card" data-go="power"><div class="module-top"><span class="module-symbol">ϟ</span><span class="module-arrow">↗</span></div><div class="module-kicker">CONVERSION · 04 EXPÉRIENCES</div><h3>Électronique de puissance</h3><p>H-bridge, PWM, convertisseurs DC-DC et SMPS.</p><div class="module-bottom"><span>Ouvrir le banc</span><span class="mini-line"></span></div></button>
+    <button class="module-card" data-go="signals"><div class="module-top"><span class="module-symbol">∿</span><span class="module-arrow">↗</span></div><div class="module-kicker">ANALYSE · 04 EXPÉRIENCES</div><h3>Signaux & filtres</h3><p>Génération, filtrage RC, fréquence et réponse temporelle.</p><div class="module-bottom"><span>Ouvrir le banc</span><span class="mini-line"></span></div></button>
+    <button class="module-card" data-go="passives"><div class="module-top"><span class="module-symbol">Ω</span><span class="module-arrow">↗</span></div><div class="module-kicker">FONDAMENTAUX · 05 EXPÉRIENCES</div><h3>Composants passifs</h3><p>Résistances, condensateurs, inductances et transitoires.</p><div class="module-bottom"><span>Ouvrir le banc</span><span class="mini-line"></span></div></button>
+    <button class="module-card" data-go="troubleshoot"><div class="module-top"><span class="module-symbol">⌕</span><span class="module-arrow">↗</span></div><div class="module-kicker">MAINTENANCE · 03 MISSIONS</div><h3>Diagnostic de pannes</h3><p>Détecter une coupure, un court-circuit ou un mauvais composant.</p><div class="module-bottom"><span>Ouvrir l'atelier</span><span class="mini-line"></span></div></button>
+  </div>
+  <div class="bottom-panels"><div class="panel learning-panel"><div class="panel-title"><div><span class="panel-icon">◎</span><b>Parcours d'apprentissage</b></div><button class="text-link" data-go="guided">Voir tout →</button></div><div class="learning-row"><div class="learning-number">01</div><div class="learning-info"><b>Du transistor à l'amplificateur</b><small>5 étapes · Niveau intermédiaire</small><div class="progress"><span style="width:18%"></span></div></div><span class="progress-pct">18%</span><button class="round-arrow" data-go="guided">→</button></div><div class="learning-row"><div class="learning-number">02</div><div class="learning-info"><b>Maîtriser la conversion Buck</b><small>4 étapes · Niveau avancé</small><div class="progress"><span style="width:0%"></span></div></div><span class="progress-pct">0%</span><button class="round-arrow" data-go="power">→</button></div></div><div class="panel instruments-panel"><div class="panel-title"><div><span class="panel-icon">⌗</span><b>Instruments virtuels</b></div><span class="available">DISPONIBLES</span></div><div class="instrument-list"><button data-go="instruments"><span class="instrument-icon">▥</span><span><b>Oscilloscope numérique</b><small>2 voies · mesure temporelle</small></span><span>↗</span></button><button data-go="instruments"><span class="instrument-icon">⊙</span><span><b>Multimètre numérique</b><small>Tension · courant · résistance</small></span><span>↗</span></button><button data-go="instruments"><span class="instrument-icon">∿</span><span><b>Générateur de fonctions</b><small>Sinus · carré · triangle</small></span><span>↗</span></button></div></div></div>
+  <footer>INTERACTIVE ELECTRONICS LAB <span>Un environnement d'expérimentation pédagogique · 2026</span></footer>
+</section>
+<section class="page hidden" id="labView">
+ <div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SIMULATION INTERACTIVE</div><h1 id="labTitle">Laboratoire <em>BJT</em></h1><p id="labSubtitle">Étude des régimes de fonctionnement et de la polarisation d'un transistor bipolaire.</p></div><div class="lab-heading-actions"><span class="simulation-badge"><span class="live-dot"></span> SIMULATION ACTIVE</span><button class="btn btn-outline" id="resetBtn">↺ Réinitialiser</button></div></div>
+ <div class="experiment-tabs" id="experimentTabs"></div>
+ <div class="lab-layout">
+  <div class="work-column">
+   <div class="panel circuit-panel"><div class="panel-title"><div><span class="panel-icon">⌘</span><b id="circuitTitle">Schéma électrique</b></div><div class="panel-tools"><span class="circuit-tag">NORME IEC</span><button class="small-icon" title="Plein écran">⛶</button></div></div><div class="circuit-stage" id="circuitStage"><svg id="circuitSvg" viewBox="0 0 700 340" role="img" aria-label="Schéma de circuit électrique"></svg><div class="stage-legend"><span><i class="legend-dot current"></i> Courant conventionnel</span><span><i class="legend-dot voltage"></i> Nœud de mesure</span><span><i class="legend-dot component"></i> Composants</span></div></div><div class="circuit-caption"><span id="circuitCaption">Montage émetteur commun · NPN</span><span class="mono" id="circuitRef">REF. BJT-01</span></div></div>
+   <div class="panel scope-panel"><div class="panel-title"><div><span class="panel-icon">∿</span><b>Oscilloscope numérique</b><span class="channel-chip ch-a">CH A</span><span class="channel-chip ch-b">CH B</span></div><div class="scope-controls"><select id="scopeMode"><option value="time">Domaine temporel</option><option value="xy">Mode XY</option></select><span class="mono scope-time">2.00 ms/div</span></div></div><div class="scope-screen"><canvas id="scopeCanvas" width="900" height="240"></canvas><div class="scope-readout"><span><i class="trace-a"></i> CH A <b id="readA">5.00 V</b></span><span><i class="trace-b"></i> CH B <b id="readB">0.68 V</b></span><span>FREQ <b id="readFreq">1.00 kHz</b></span></div></div></div>
+   <div class="panel equation-panel"><div class="panel-title"><div><span class="panel-icon">ƒx</span><b>Analyse mathématique</b></div><span class="live-calc">CALCUL EN TEMPS RÉEL</span></div><div class="equation-content" id="equationContent"></div></div>
+  </div>
+  <div class="control-column">
+   <div class="panel controls-panel"><div class="panel-title"><div><span class="panel-icon">☷</span><b>Paramètres du circuit</b></div><button class="small-icon" id="defaultsBtn" title="Valeurs par défaut">↺</button></div><div id="controlFields"></div><div class="control-foot"><span class="live-dot"></span> Mise à jour instantanée</div></div>
+   <div class="panel readings-panel"><div class="panel-title"><div><span class="panel-icon">⌗</span><b>Mesures électriques</b></div><span class="available">LIVE</span></div><div class="meter-grid" id="meterGrid"></div></div>
+   <div class="panel insight-panel"><div class="panel-title"><div><span class="panel-icon">✳</span><b>Comprendre le phénomène</b></div></div><div id="insightContent"></div></div>
+   <div class="panel task-panel"><div class="task-label">MISSION EXPÉRIMENTALE</div><b id="taskTitle">Identifier le régime de fonctionnement</b><p id="taskText">Faites varier le courant de base et observez le courant collecteur.</p><button class="btn btn-primary btn-full" data-go="challenges">Accéder aux défis <span>→</span></button></div>
+  </div>
+ </div>
+</section>
+<section class="page hidden" id="genericView"><div class="lab-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> ENVIRONNEMENT INTERACTIF</div><h1 id="genericTitle">Atelier <em>technique</em></h1><p id="genericSubtitle"></p></div></div><div id="genericContent"></div></section>
+</main></div>
+<div class="toast" id="toast"></div>
+<script src="./app.js"></script>
+</body></html>
