@@ -16,9 +16,10 @@ const controls={
  passives:[["vcc","Tension d'entrée","V",1,24,.5],["rb","Résistance R1","kΩ",.1,100,.1],["rc","Résistance R2","kΩ",.1,100,.1],["load","Charge RL","kΩ",.1,100,.1],["cap","Capacité C","µF",.1,100,.1]]
 };
 const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
-let scopeRAF=0,scopeLast=0,scopeTime=0,scopeRunning=true;
+let scopeRAF=0,scopeLast=0,scopeTime=0,scopeRunning=true,activeProbe="";
 function calculate(){return window.ElectronicsPhysics.solve(state.kind,state.experiment,state.values)}
 function setView(view){
+ if(!labs[view]&&scopeRAF){cancelAnimationFrame(scopeRAF);scopeRAF=0;}
  state.view=view;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  $("#overviewView").classList.toggle("hidden",view!=="overview");$("#labView").classList.toggle("hidden",!labs[view]);$("#genericView").classList.toggle("hidden",view==="overview"||!!labs[view]);
  $("#crumbCurrent").textContent=view==="overview"?"Vue générale":(labs[view]?.title||viewName(view));
@@ -56,15 +57,20 @@ function drawCircuit(){
 }
 function wireProbeControls(){
  const box=$("#probeToolbar");if(!box)return;
- const read=$("#probeReadout");
  box.querySelectorAll("[data-probe]").forEach(btn=>btn.onclick=()=>{
-  const r=calculate(),p=btn.dataset.probe;let value=0,label="";
-  if(p==="input"){value=state.values.vcc;label="Entrée / alimentation";}
-  else if(p==="ground"){value=0;label="Masse de référence";}
-  else {value=state.kind==="bjt"?(r.vals.vc??0):state.kind==="mosfet"?(r.vals.vds??0):state.kind==="power"?(r.vals.vo??0):(r.vals.vo??state.values.vcc*(r.vals.gain??1));label="Nœud de sortie / charge";}
-  read.innerHTML='<b>'+fmt(value,4)+' V</b><span>'+label+'</span>';
+  activeProbe=btn.dataset.probe;
   box.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));
+  refreshProbeReadout();
  });
+ if(activeProbe)refreshProbeReadout();
+}
+function refreshProbeReadout(){
+ const read=$("#probeReadout");if(!read||!activeProbe)return;
+ const r=calculate(),p=activeProbe;let value=0,label="";
+ if(p==="input"){value=state.values.vcc;label="Entrée / alimentation";}
+ else if(p==="ground"){value=0;label="Masse de référence";}
+ else {value=state.kind==="bjt"?(r.vals.vc??0):state.kind==="mosfet"?(r.vals.vds??0):state.kind==="power"?(r.vals.vo??0):(r.vals.vo??state.values.vcc*(r.vals.gain??1));label="Nœud de sortie / charge";}
+ read.innerHTML='<b>'+fmt(value,4)+' V</b><span>'+label+'</span>';
 }
 function startScopeAnimation(){
  if(scopeRAF)cancelAnimationFrame(scopeRAF);
@@ -87,6 +93,7 @@ function updateSimulation(){
  const a=state.kind==="bjt"?r.vals.vc:state.kind==="mosfet"?r.vals.vds:state.kind==="power"?r.vals.vo:(state.kind==="signals"?state.values.vcc*r.vals.gain:r.vals.vo);
  const b=state.kind==="bjt"?r.vals.ib*1000:state.kind==="mosfet"?state.values.gate:state.kind==="power"?state.values.duty:state.values.frequency;
  $("#readA").textContent=fmt(a)+" V";$("#readB").textContent=fmt(b,state.kind==="signals"?0:2)+(state.kind==="signals"?" Hz":state.kind==="power"?" %":" V");$("#readFreq").textContent=fmt(state.values.frequency,0)+" Hz";
+ refreshProbeReadout();
  drawScope();
 }
 function drawScope(){
