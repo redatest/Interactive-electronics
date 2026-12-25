@@ -2,6 +2,10 @@
 
 A browser-based electronics learning and simulation environment. Built as a static application for GitHub Pages.
 
+## Simulation models
+
+The shared physics module uses SI units internally and exposes transparent first-order educational models. Implemented relationships include BJT DC operating regions, a long-channel MOSFET approximation, ideal CCM Buck/Boost relationships, an ideal bipolar H-bridge average, an explicitly assumed Flyback turns ratio, first-order RC/RL transients, a loaded divider and series-RLC frequency response. The plotted characteristic families are analytical teaching curves. Device parasitics, switching losses, magnetic saturation, thermal networks, tolerances and validated SPICE convergence are not implemented.
+
 ## Modules
 - BJT: switch, biasing, common-emitter, characteristic curves, emitter follower and inductive loads.
 - MOSFET: switching, operating regions, characteristics, PWM and thermal exploration.
@@ -12,7 +16,16 @@ A browser-based electronics learning and simulation environment. Built as a stat
 - Guided learning, engineering challenges and fault-diagnosis exercises.
 
 ## Run locally
-Open `index.html` in a modern browser. No build step or backend is required.
+Open `index.html` in a modern browser. No build step or backend is required. The application loads `physics.js` before `app.js`.
+
+## Model verification
+Run the built-in model checks with Node.js (no third-party packages):
+
+```bash
+node tests/physics.test.cjs
+```
+
+The checks cover all 24 experiment tabs and basic topology invariants. They verify numerical consistency, not laboratory-grade accuracy.
 
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
