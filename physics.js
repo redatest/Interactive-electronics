@@ -70,6 +70,14 @@ function solve(kind,exp,v){
   return result([["FRÉQUENCE",f(freq,0)+" Hz","Fréquence d'entrée"],["F COUPURE",f(fc,1)+" Hz","Référence RC"],["GAIN",f(gain,3),"Amplitude normalisée"],["PHASE",f(phase,1)+"°","Déphasage"],],tag,desc,formulas,{fc,gain,phase,tau});
  }
  const r1=v.rb*1000,r2=v.rc*1000,rl=v.load*1000;
+ if(exp==="rl"){
+  const L=10e-3,R=r1+r2,t=1/(v.frequency||1),tau=L/R,i=v.vcc/R*(1-Math.exp(-t/tau)),vl=v.vcc*Math.exp(-t/tau);
+  return result([["VIN",f(v.vcc)+" V","Échelon d'entrée"],["TAU",f(tau*1000,3)+" ms","Constante de temps"],["IL(t)",f(i*1000,3)+" mA","Courant inductance"],["VL(t)",f(vl,3)+" V","Tension inductance"]],"RÉPONSE RL","Réponse à un échelon d'un circuit RL série. L'inductance est fixée à 10 mH ; le courant croît exponentiellement vers VIN/R.",[["CONSTANTE DE TEMPS","τ = L / R",f(tau*1000,3)+" ms"],["COURANT","i(t) = VIN/R · (1 − e^(−t/τ))",f(i*1000,3)+" mA"],["TENSION BOBINE","vL(t) = VIN · e^(−t/τ)",f(vl,3)+" V"],["COURANT FINAL","I∞ = VIN / R",f(v.vcc/R*1000,3)+" mA"]],{i,vo:vl,tau});
+ }
+ if(exp==="resonance"){
+  const C=v.cap*1e-6,L=10e-3,R=r1+r2,fr=1/(2*Math.PI*Math.sqrt(L*C)),Q=Math.sqrt(L/C)/R;
+  return result([["F0",f(fr,1)+" Hz","Fréquence de résonance"],["Q",f(Q,3),"Facteur de qualité série"],["BANDWIDTH",f(fr/Q,1)+" Hz","Largeur de bande −3 dB"],["L",f(L*1000,1)+" mH","Inductance hypothétique"]],"RÉSONANCE RLC","Résonance d'un RLC série. L'inductance est fixée à 10 mH et la résistance série est estimée à partir de R1+R2.",[["FRÉQUENCE PROPRE","f0 = 1 / (2π√LC)",f(fr,2)+" Hz"],["FACTEUR DE QUALITÉ","Q = (1/R)√(L/C)",f(Q,3)],["BANDE PASSANTE","Δf = f0 / Q",f(fr/Q,2)+" Hz"],["PULSATION","ω0 = 1 / √(LC)",f(2*Math.PI*fr,1)+" rad/s"]],{fc:fr,gain:Q});
+ }
  if(exp==="rc"){
   const C=v.cap*1e-6,tau=(r1+r2)*C, t=1/(v.frequency||1),vc=v.vcc*(1-Math.exp(-t/tau));
   return result([["VIN",f(v.vcc)+" V","Échelon d'entrée"],["TAU",f(tau*1000,3)+" ms","Constante de temps"],["VC(t)",f(vc,3)+" V","Tension condensateur"],["T/TAU",f(t/tau,3),"Temps normalisé"]],"CHARGE RC","Réponse à un échelon dans un circuit RC série, évaluée à t=1/f avec la fréquence comme base temporelle.",[["CONSTANTE DE TEMPS","τ = R · C",f(tau*1000,3)+" ms"],["CHARGE","VC(t) = VIN · (1 − e^(−t/τ))",f(vc,3)+" V"],["COURANT INITIAL","I(0+) = VIN / R",f(v.vcc/(r1+r2)*1000,3)+" mA"],["TEMPS 63,2 %","t = τ",f(tau*1000,3)+" ms"],],{vo:vc,tau});
