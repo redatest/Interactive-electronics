@@ -30,7 +30,7 @@ function parse(netlist){
   if(!["R","V","I","D"].includes(type))throw new Error("Composant non pris en charge : "+name);
   if(t.length<4)throw new Error("Syntaxe incomplète : "+line);
   const e={name,n1:t[1],n2:t[2],type};
-  if(type==="D"){e.model=(t[3]||"D").toUpperCase();if(!models[e.model])throw new Error("Modèle diode inconnu : "+e.model);}
+  if(type==="D"){e.model=(t[3]||"D").toUpperCase();}
   else {const raw=t.slice(3).filter(x=>!/^DC$/i.test(x))[0];if(!raw)throw new Error("Valeur manquante : "+name);e.value=valueOf(raw);if(type==="R"&&e.value<=0)throw new Error("La résistance doit être positive : "+name);}
   elements.push(e);
  }
@@ -70,13 +70,16 @@ function solve(netlist){
     stampG(e.n1,e.n2,g);stampI(e.n1,e.n2,id-g*vd);
    }
   }
-  const next=gaussian(A,b);let err=0;
+  const raw=gaussian(A,b);let alpha=1,delta=0;
+  for(let i=0;i<nodes.length;i++)delta=Math.max(delta,Math.abs(raw[i]-x[i]));
+  if(delta>0.5)alpha=0.5/delta;
+  const next=x.map((v,i)=>v+alpha*(raw[i]-v));let err=0;
   for(let i=0;i<size;i++)err=Math.max(err,Math.abs(next[i]-x[i]));
   x=next;if(err<1e-9)break;
  }
  if(iterations===100)throw new Error("La convergence Newton-Raphson n'a pas été atteinte. Vérifiez le circuit ou simplifiez le point de fonctionnement.");
  const voltage=n=>nodeIndex(n)<0?0:x[nodeIndex(n)];
- const voltages=Object.fromEntries([["0",0],["GND",0],...nodes.map(n=>[n,x[ni[n]])]]);
+ const voltages=Object.fromEntries([["0",0],["GND",0],...nodes.map(n=>[n,x[ni[n]]])]);
  const branches=elements.map(e=>{
   const v=voltage(e.n1)-voltage(e.n2),model=e.type==="D"?models[e.model]:null;
   const current=e.type==="R"?v/e.value:e.type==="V"?x[vi[e.name]]:e.type==="I"?e.value:model.is*(Math.exp(Math.max(-40,Math.min(40,v/(model.n*VT))))-1);
