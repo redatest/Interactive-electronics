@@ -55,8 +55,8 @@ function solve(kind,exp,v){
   const freq=v.frequency,R=v.load*1000,C=v.cap*1e-6,fc=1/(2*Math.PI*R*C),tau=R*C;
   let gain,phase,desc,formulas,tag;
   if(exp==="rlc"||exp==="fourier"){
-   const L=10e-3,fr=1/(2*Math.PI*Math.sqrt(L*C)),Q=R*Math.sqrt(C/L),z=freq/fr;
-   gain=1/Math.sqrt((1-z*z)**2+(z/Q)**2);phase=-Math.atan2(z/Q,1-z*z)*180/Math.PI;tag="RÉPONSE RLC SÉRIE";
+   const L=10e-3,fr=1/(2*Math.PI*Math.sqrt(L*C)),Q=Math.sqrt(L/C)/R,z=freq/fr;
+   gain=(z/Q)/Math.sqrt((1-z*z)**2+(z/Q)**2);phase=Math.atan2(1-z*z,z/Q)*180/Math.PI;tag="RÉPONSE RLC SÉRIE";
    desc="Réponse fréquentielle normalisée d'un RLC série mesurée sur la résistance. L'inductance est fixée à 10 mH ; la résonance dépend de L et C.";
    formulas=[["RÉSONANCE","f0 = 1 / (2π√LC)",f(fr,1)+" Hz"],["FACTEUR DE QUALITÉ","Q = (1/R)√(L/C)",f(Q,3)],["GAIN NORMALISÉ","|H| = 1 / √((1−r²)²+(r/Q)²)",f(gain,4)],["PHASE","φ = −atan2(r/Q, 1−r²)",f(phase,1)+"°"]];
   }else if(exp==="generator"){
