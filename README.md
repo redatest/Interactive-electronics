@@ -31,7 +31,7 @@ node tests/physics.test.cjs
 node tests/spice.test.cjs
 ```
 
-The regression suite currently exercises 23 experiment configurations and checks finite outputs plus Buck, Boost and divider invariants. It verifies numerical consistency, not laboratory-grade accuracy.
+The regression suite currently exercises 23 experiment configurations and checks finite outputs plus Buck, Boost and divider invariants. The SPICE regression suite checks nodal analysis, branch current and nonlinear diode convergence. These tests verify numerical consistency, not laboratory-grade accuracy.
 
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
