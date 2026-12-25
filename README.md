@@ -14,6 +14,7 @@ The shared physics module uses SI units internally and exposes transparent first
 - Passive networks: loaded divider and transient circuit studies.
 - Virtual instruments: oscilloscope, DMM and signal generator.
 - Guided learning, engineering challenges and fault-diagnosis exercises.
+- 2D PCB workbench: grid-based component placement, manual orthogonal copper tracks, undo and JSON layout export.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step or backend is required. The application loads `physics.js` before `app.js`.
@@ -30,4 +31,4 @@ The regression suite currently exercises 23 experiment configurations and checks
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
 
-> Educational models are intentionally simplified. Values are calculated in-browser and are not a substitute for a validated SPICE simulation or laboratory measurements. PCB routing and full SPICE solving are roadmap items, not implemented capabilities.
+> Educational models are intentionally simplified. Values are calculated in-browser and are not a substitute for a validated SPICE simulation or laboratory measurements. Automatic PCB routing, design-rule checking (DRC), Gerber manufacturing export, 3D board inspection and full SPICE solving are not implemented. The PCB module currently provides manual 2D placement and track drawing only.
