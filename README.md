@@ -25,7 +25,7 @@ Run the built-in model checks with Node.js (no third-party packages):
 node tests/physics.test.cjs
 ```
 
-The checks cover all 23 experiment tabs and basic topology invariants. They verify numerical consistency, not laboratory-grade accuracy.
+The regression suite currently exercises 23 experiment configurations and checks finite outputs plus Buck, Boost and divider invariants. It verifies numerical consistency, not laboratory-grade accuracy.
 
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
