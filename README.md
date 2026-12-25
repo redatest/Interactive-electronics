@@ -25,7 +25,7 @@ Run the built-in model checks with Node.js (no third-party packages):
 node tests/physics.test.cjs
 ```
 
-The checks cover all 24 experiment tabs and basic topology invariants. They verify numerical consistency, not laboratory-grade accuracy.
+The checks cover all 23 experiment tabs and basic topology invariants. They verify numerical consistency, not laboratory-grade accuracy.
 
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
