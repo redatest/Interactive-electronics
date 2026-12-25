@@ -23,3 +23,18 @@
 .spice-error{color:#ff9b82!important;border:1px solid #a34f4144;background:#a34f4114;padding:12px;border-radius:4px}
 .spice-scope-note{padding:16px;margin-top:15px}.spice-scope-note .generic-grid{margin-top:13px}
 @media(max-width:850px){.spice-layout{grid-template-columns:1fr}}@media(max-width:520px){.spice-pad{padding:12px}.spice-actions .btn{flex:1;justify-content:center}.spice-branch>div{font-size:8px;padding:8px 6px;gap:4px}}
+
+/* Live laboratory interactions */
+.probe-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 14px;background:#0c1b29;border-top:1px solid #263c50}
+.probe-label{font:8px var(--mono);letter-spacing:.8px;color:#7892a5;margin-right:5px}
+.probe-toolbar button,.scope-run{border:1px solid #345064;background:#14283a;color:#a9bdca;border-radius:4px;padding:6px 9px;font:8px var(--mono);cursor:pointer;transition:.16s}
+.probe-toolbar button:hover,.probe-toolbar button.active,.scope-run:hover{border-color:var(--mint);color:var(--mint);background:#35e0bd12}
+.probe-toolbar output{margin-left:auto;color:#90a7b8;font:9px var(--mono);display:flex;align-items:center;gap:8px}
+.probe-toolbar output b{font-size:12px;color:var(--mint);font-weight:500}
+.probe-toolbar output span{font:8px var(--sans);color:#8098aa}
+.scope-run{padding:5px 8px;white-space:nowrap}
+.current-flow{filter:drop-shadow(0 0 4px #35e0bd99);pointer-events:none}
+.live-node{filter:drop-shadow(0 0 6px #35e0bd);pointer-events:none}
+.live-node-b{filter:drop-shadow(0 0 5px #f5b85b)}
+#circuitSvg{overflow:visible}
+@media(max-width:600px){.probe-toolbar{gap:5px}.probe-label{width:100%}.probe-toolbar output{width:100%;margin:3px 0 0}}
