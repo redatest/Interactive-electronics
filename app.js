@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const state={view:"overview",kind:"bjt",experiment:"switch",values:{vcc:12,rb:470,rc:330,beta:120,vin:1.2,frequency:1000,duty:50,load:1000,cap:10,gate:5},scopeMode:"time"};
+const state={view:"overview",kind:"bjt",experiment:"switch",values:{vcc:12,rb:4.7,rbase:4700,rc:330,beta:120,vin:1.2,frequency:1000,duty:50,load:1000,cap:10,gate:5},scopeMode:"time"};
 const labs={
  bjt:{title:"Transistor BJT",sub:"Étude des régimes de fonctionnement et de la polarisation d'un transistor bipolaire.",tabs:[["switch","Interrupteur"],["bias","Polarisation"],["amplifier","Émetteur commun"],["curves","Caractéristiques"],["follower","Suiveur"],["inductive","Charge inductive"]]},
  mosfet:{title:"MOSFET",sub:"Commande en tension, formation du canal et pertes de commutation.",tabs:[["switch","Commutation"],["regions","Régions"],["curves","Caractéristiques"],["pwm","Commande PWM"],["thermal","Thermique"]]},
@@ -7,9 +7,9 @@ const labs={
  signals:{title:"Signaux & filtres",sub:"Génération de signaux et étude des réponses temporelles et fréquentielles.",tabs:[["generator","Générateur"],["rc","Filtre RC passe-bas"],["rlc","Circuit RLC"],["fourier","Analyse fréquentielle"]]},
  passives:{title:"Composants passifs",sub:"Comprendre les composants fondamentaux et leurs réponses transitoires.",tabs:[["divider","Diviseur chargé"],["rc","Charge RC"],["rl","Circuit RL"],["resonance","Résonance RLC"]]}
 };
-const defaults={vcc:12,rb:470,rc:330,beta:120,vin:1.2,frequency:1000,duty:50,load:1000,cap:10,gate:5};
+const defaults={vcc:12,rb:4.7,rbase:4700,rc:330,beta:120,vin:1.2,frequency:1000,duty:50,load:1000,cap:10,gate:5};
 const controls={
- bjt:[["vcc","Alimentation VCC","V",3,24,.5],["rb","Résistance de base RB","kΩ",.1,100,.1],["rc","Résistance collecteur RC","Ω",100,2200,10],["beta","Gain en courant β","",20,300,5],["vin","Tension de commande","V",0,5,.05]],
+ bjt:[["vcc","Alimentation VCC","V",3,24,.5],["rbase","Résistance de base RB","Ω",1000,100000,100],["rc","Résistance collecteur RC","Ω",100,2200,10],["beta","Gain en courant β","",20,300,5],["vin","Tension de commande","V",0,5,.05]],
  mosfet:[["vcc","Alimentation VDD","V",5,48,1],["gate","Tension grille VGS","V",0,12,.1],["load","Charge RD","Ω",10,1000,10],["frequency","Fréquence PWM","Hz",100,20000,100]],
  power:[["vcc","Tension d'entrée VIN","V",5,48,1],["duty","Rapport cyclique D","%",5,95,1],["frequency","Fréquence PWM","Hz",1000,50000,500],["load","Résistance de charge","Ω",5,200,1]],
  signals:[["vcc","Amplitude du signal","V",.2,10,.1],["frequency","Fréquence","Hz",10,10000,10],["cap","Capacité C","µF",.1,100, .1],["load","Résistance R","kΩ",.1,100,.1]],
@@ -19,7 +19,7 @@ const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
 function calculate(){
  const v=state.values,kind=state.kind,exp=state.experiment;
  if(kind==="bjt"){
-  const vb=Math.max(0,v.vin-.68),ib=vb/(v.rb*1000),ic0=ib*v.beta,icMax=v.vcc/v.rc,ic=Math.min(ic0,icMax),ve=0,vc=v.vcc-ic*v.rc,reg=vb<=0?"BLOCAGE":ic0>=icMax?"SATURATION":"ACTIF";
+  const vb=Math.max(0,v.vin-.68),ib=vb/v.rbase,ic0=ib*v.beta,icMax=v.vcc/v.rc,ic=Math.min(ic0,icMax),ve=0,vc=v.vcc-ic*v.rc,reg=vb<=0?"BLOCAGE":ic0>=icMax?"SATURATION":"ACTIF";
   const gain=Math.max(0,Math.min(250,ic/(Math.max(ib,1e-9))));
   return {meters:[["VBE",fmt(v.vin>0?.68:0)+" V","Jonction base-émetteur"],["IB",fmt(ib*1000,2)+" mA","Courant de base"],["IC",fmt(ic*1000,2)+" mA","Courant collecteur"],["VCE",fmt(vc,2)+" V","Tension collecteur-émetteur"]],state:reg,description:reg==="BLOCAGE"?"La jonction base-émetteur n'est pas suffisamment polarisée. Le transistor se comporte comme un interrupteur ouvert.":reg==="SATURATION"?"Le courant demandé par β·IB dépasse le courant imposé par la charge. Le transistor est pleinement conducteur.":"Les deux jonctions sont dans leur régime de polarisation permettant l'amplification. Le courant collecteur suit approximativement β·IB.",formula:[["COURANT DE BASE","IB = (VIN − VBE) / RB",fmt(ib*1000,3)+" mA"],["COURANT COLLECTEUR","IC = min(β · IB, VCC / RC)",fmt(ic*1000,3)+" mA"],["TENSION COLLECTEUR","VC = VCC − RC · IC",fmt(vc,3)+" V"],["PUISSANCE TRANSISTOR","P = VCE · IC",fmt(vc*ic*1000,3)+" mW"]],vals:{ib,ic,vc,reg}};
  }
