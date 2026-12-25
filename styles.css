@@ -3,3 +3,7 @@
 
 /* Animated conventional-current paths in the circuit workbench */
 .circuit-stage svg path[stroke="#35e0bd"]{stroke-dasharray:6 5;animation:currentFlow .75s linear infinite}@keyframes currentFlow{to{stroke-dashoffset:-22}}
+
+/* 2D PCB workbench */
+.pcb-toolbar{padding:14px 16px;margin-bottom:14px}.pcb-tools{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.pcb-tools label{font-size:9px;color:var(--muted);display:flex;flex-direction:column;gap:5px}.pcb-tools select{background:#17283a;color:#d5e0e7;border:1px solid #30465a;border-radius:4px;padding:9px;font-size:10px}.pcb-tools .btn{font-size:9px;padding:9px 11px}.pcb-status{font:9px var(--mono);color:var(--mint);margin-top:12px}.pcb-canvas-wrap{padding:12px;background:#091521;overflow:auto}.pcb-canvas-wrap canvas{width:100%;height:auto;display:block;border:1px solid #294257;border-radius:3px;cursor:crosshair}.pcb-legend{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 16px;color:var(--muted);font-size:9px}.pcb-legend>span:last-child{margin-left:auto;font-family:var(--mono);color:var(--mint)}.pcb-swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pcb-swatch.pad{background:#d6c18c}.pcb-swatch.track{background:#35e0bd}.pcb-swatch.silk{background:#d8e3e9}.pcb-disclaimer{font-size:9px;line-height:1.7;color:var(--muted);padding:12px 2px}
+@media(max-width:520px){.pcb-tools{align-items:stretch}.pcb-tools .btn{flex:1;justify-content:center}.pcb-legend{gap:9px}.pcb-legend>span:last-child{margin-left:0}}
