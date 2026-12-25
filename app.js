@@ -54,7 +54,7 @@ function drawCircuit(){
  s.innerHTML=common+body;
  const flow=state.kind==="bjt"?"M120 55 H290 V90 H340":state.kind==="mosfet"?"M120 55 H470 V115 H350":state.kind==="power"?"M100 65 H270 L300 130 H390 H600":"M100 70 H275 V105 H430 H570";
  const flowModel=calculate(),flowCurrent=state.kind==="bjt"?(flowModel.vals.ic||0):state.kind==="mosfet"?(flowModel.vals.id||0):state.kind==="power"?(flowModel.vals.i||0):(flowModel.vals.i||flowModel.vals.gain||0),flowOpacity=Math.max(.04,Math.min(1,Math.abs(flowCurrent)*30));
- s.insertAdjacentHTML("beforeend",'<path class="current-flow" d="'+flow+'" fill="none" stroke="#35e0bd" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 13"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.1s" repeatCount="indefinite"/></path><circle class="live-node" r="5" fill="#35e0bd"><animateMotion dur="2.8s" repeatCount="indefinite" path="'+flow+'"/></circle><circle class="live-node live-node-b" r="3.5" fill="#f5b85b"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="'+flow+'"/></circle>');
+ s.insertAdjacentHTML("beforeend",'<path class="current-flow" opacity="'+flowOpacity+'" d="'+flow+'" fill="none" stroke="#35e0bd" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 13"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.1s" repeatCount="indefinite"/></path><circle class="live-node" r="5" fill="#35e0bd"><animateMotion dur="2.8s" repeatCount="indefinite" path="'+flow+'"/></circle><circle class="live-node live-node-b" r="3.5" fill="#f5b85b"><animateMotion dur="2.8s" begin="-1.4s" repeatCount="indefinite" path="'+flow+'"/></circle>');
 }
 function wireProbeControls(){
  const box=$("#probeToolbar");if(!box)return;
