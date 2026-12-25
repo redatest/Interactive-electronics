@@ -23,6 +23,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js && node --check physics.js && node --check spice.js
       - name: Verify simulation models
         run: node tests/physics.test.cjs && node tests/spice.test.cjs
       - name: Configure Pages
