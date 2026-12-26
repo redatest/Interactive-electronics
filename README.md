@@ -35,9 +35,9 @@ node tests/physics.test.cjs
 node tests/spice.test.cjs
 ```
 
-The regression suite currently exercises 23 experiment configurations and checks finite outputs plus Buck, Boost and divider invariants. The SPICE regression suite checks nodal analysis, branch current and nonlinear diode convergence. These tests verify numerical consistency, not laboratory-grade accuracy.
+The regression suite currently exercises 23 experiment configurations and checks finite outputs plus Buck, Boost and divider invariants. The SPICE regression suite checks nodal analysis, branch current and nonlinear diode convergence. The transient regression suite checks RC charging and RL current rise with backward-Euler integration. These tests verify numerical consistency, not laboratory-grade accuracy.
 
 ## Deployment
 Every push to `main` is published through GitHub Actions to GitHub Pages.
 
-> Educational models are intentionally simplified. Values are calculated in-browser and are not a substitute for a validated SPICE simulation or laboratory measurements. Automatic PCB routing, design-rule checking (DRC), Gerber manufacturing export and 3D board inspection are not implemented. The PCB module currently provides manual 2D placement and track drawing only. The SPICE-like solver is limited to DC operating-point analysis as documented above.
+> Educational models are intentionally simplified. Values are calculated in-browser and are not a substitute for a validated SPICE simulation or laboratory measurements. Automatic PCB routing, design-rule checking (DRC), Gerber manufacturing export and 3D board inspection are not implemented. The PCB module currently provides manual 2D placement and track drawing only. The SPICE-like MNA solver is limited to DC operating-point analysis; the separate transient engine supports linear R/C/L networks with independent DC sources using backward-Euler integration. Switching waveforms, nonlinear transient devices and AC analysis are not yet implemented.
