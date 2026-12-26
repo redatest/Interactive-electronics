@@ -43,7 +43,9 @@ function solve(src){
  const branchTraces=Object.fromEntries(elements.map(e=>[e.name,[]]));
  let x=Array(size).fill(0);
  for(let k=0;k<=count;k++){
-  const t=k*step,A=Array.from({length:size},()=>Array(size).fill(0)),b=Array(size).fill(0);
+  const t=k*step;
+  if(k===0){nodes.forEach(n=>traces[n].push({t,v:0}));elements.forEach(e=>branchTraces[e.name].push({t,v:0,current:0}));continue;}
+  const A=Array.from({length:size},()=>Array(size).fill(0)),b=Array(size).fill(0);
   const stampG=(a,c,g)=>{const p=ix(a),q=ix(c);if(p>=0)A[p][p]+=g;if(q>=0)A[q][q]+=g;if(p>=0&&q>=0){A[p][q]-=g;A[q][p]-=g;}};
   const stampI=(a,c,i)=>{const p=ix(a),q=ix(c);if(p>=0)b[p]-=i;if(q>=0)b[q]+=i;};
   for(const e of elements){
