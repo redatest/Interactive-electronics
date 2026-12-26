@@ -90,3 +90,5 @@
 .bench-footnote{margin-top:13px;padding:12px 15px;border-left:2px solid #d8a65f;background:#112332;color:#8fa7b6;font-size:9px;line-height:1.8}
 @media(max-width:1050px){.circuit-workspace{grid-template-columns:1fr}.bench-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bench-side>.bench-card:last-child{grid-column:1/-1}}
 @media(max-width:650px){.bench-intro{padding:22px 18px;align-items:flex-start;flex-direction:column}.bench-live{align-self:flex-start}.bench-side{display:flex}.bench-toolbar{align-items:stretch}.bench-tool-group{width:100%}.bench-tool-group button{flex:1}.bench-board-footer{flex-direction:column}.bench-board-footer span:last-child{white-space:normal}.bench-canvas-wrap{padding:5px}}
+
+.tran-plot{display:block;width:100%;height:auto;min-height:220px;background:#091725;border:1px solid #263d52;border-radius:7px;margin:12px 0}.tran-legend{display:flex;gap:12px;flex-wrap:wrap;color:#91a9ba;font:10px var(--mono)}.tran-legend span{padding:5px 8px;border:1px solid #2b4358;border-radius:4px}#spiceTransient{border-color:#28675c;color:var(--mint)}
