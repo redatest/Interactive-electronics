@@ -38,3 +38,55 @@
 .live-node-b{filter:drop-shadow(0 0 5px #f5b85b)}
 #circuitSvg{overflow:visible}
 @media(max-width:600px){.probe-toolbar{gap:5px}.probe-label{width:100%}.probe-toolbar output{width:100%;margin:3px 0 0}}
+
+
+/* Creative direction: precision instrument / live electronics workbench */
+:root{--bench-bg:#07131e;--bench-surface:#0e1f2d;--bench-line:#294355;--bench-mint:#55e4c4;--bench-amber:#f0b967}
+.bench-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:28px 30px;margin:0 0 16px;border:1px solid #284355;border-radius:9px;background:radial-gradient(ellipse at 82% 0%,#1b4550 0,transparent 42%),linear-gradient(120deg,#102637,#0b1926 65%,#102d38);position:relative;overflow:hidden}
+.bench-intro:after{content:"";position:absolute;right:18%;top:-100px;width:270px;height:270px;border:1px solid #4adcc522;border-radius:50%;box-shadow:0 0 0 32px #4adcc20b,0 0 0 64px #4adcc208;pointer-events:none}
+.bench-kicker{font:9px var(--mono);letter-spacing:1.7px;color:var(--bench-mint)}
+.bench-intro h2{font-size:clamp(25px,3vw,39px);letter-spacing:-1.8px;margin:10px 0 8px;color:#e9f3f5}
+.bench-intro h2 em{font-style:normal;color:var(--bench-mint)}
+.bench-intro p{max-width:680px;margin:0;color:#9bb1bf;font-size:11px;line-height:1.8}
+.bench-live{white-space:nowrap;z-index:1;border:1px solid #32675d;background:#0c2b2d;color:#8debd2;border-radius:30px;padding:9px 13px;font:8px var(--mono);letter-spacing:.7px}
+.bench-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#55e4c4;box-shadow:0 0 10px #55e4c4;margin-right:7px}
+.circuit-workspace{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:14px;align-items:start}
+.bench-board-panel,.bench-card{background:linear-gradient(145deg,#102333,#0c1a27);border:1px solid #263f51;border-radius:8px;overflow:hidden;box-shadow:0 12px 35px #020a1070}
+.bench-toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px;border-bottom:1px solid #263e50;background:#102333}
+.bench-tool-group{display:flex;gap:6px;flex-wrap:wrap}
+.bench-add,.bench-utility{border:1px solid #345266;background:#172f41;color:#b6cad5;border-radius:4px;padding:8px 10px;font:9px var(--mono);cursor:pointer;transition:.18s}
+.bench-add{border-color:#367b70;color:#8debd2;background:#12352f}
+.bench-add:hover,.bench-utility:hover{border-color:#55e4c4;color:#fff;transform:translateY(-1px)}
+.bench-canvas-wrap{padding:10px;background:#081521;overflow:auto}
+#circuitBoard{width:100%;min-width:620px;height:auto;display:block;border:1px solid #294456;border-radius:5px;touch-action:none;cursor:crosshair}
+.bench-board-footer{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;color:#90a8b8;font:9px var(--mono)}
+.bench-board-footer span:last-child{color:#5c7b8f;white-space:nowrap}
+.bench-side{display:flex;flex-direction:column;gap:12px}
+.bench-card{padding:14px}
+.bench-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid #294153}
+.bench-card-head>span{font:8px var(--mono);letter-spacing:1px;color:#6e8da1}
+.bench-card-head>b{font-size:10px;color:#d6e3e9}
+.bench-card-head #benchStatus{font:8px var(--mono);color:#f1b976}
+#benchStatus[data-state=ok]{color:#66e2c1}#benchStatus[data-state=error]{color:#ff967f}
+.bench-muted{color:#829aaa;font-size:9px;line-height:1.8;margin:8px 0}
+.bench-selected{display:flex;flex-direction:column;gap:5px;margin:4px 0 14px}
+.bench-selected span{font:10px var(--mono);color:#f0b967}.bench-selected b{font-size:12px;color:#e2edf1}
+.bench-field{display:block;color:#9cb1bf;font-size:9px;margin:8px 0}
+.bench-field>div{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bench-field input{width:100%;min-width:0;background:#081722;border:1px solid #345266;border-radius:4px;padding:9px;color:#e8f2f4;font:12px var(--mono)}
+.bench-field span{color:#78a0b1;font:10px var(--mono)}
+.bench-inspector-actions{display:flex;gap:7px;margin-top:14px}
+.bench-inspector-actions button{flex:1;border:1px solid #345266;background:#142b3d;color:#9eb6c4;padding:8px;border-radius:4px;font:8px var(--mono)}
+.bench-inspector-actions button:hover{border-color:#e5a45d;color:#f0b967}
+.bench-measurements{display:grid;gap:12px}
+.bench-measurements>div{display:grid;gap:5px}
+.bench-measurements small{font:8px var(--mono);color:#7392a5;letter-spacing:.8px}
+.bench-measurements b{font:9px/1.8 var(--mono);font-weight:400;color:#73e6c9;overflow-wrap:anywhere}
+.bench-solve{width:100%;margin-top:14px;border:1px solid #4d9d8b;background:linear-gradient(100deg,#146452,#174c50);color:#e1fff7;border-radius:5px;padding:11px;font:10px var(--mono);cursor:pointer}
+.bench-solve:hover{filter:brightness(1.2)}
+.bench-error{color:#ff9d87;font:9px/1.7 var(--mono);overflow-wrap:anywhere}
+#benchNetlist{white-space:pre-wrap;overflow-wrap:anywhere;background:#07131e;border:1px solid #263f51;border-radius:4px;padding:10px;color:#9fe5d3;font:9px/1.7 var(--mono);max-height:220px;overflow:auto}
+#benchNetlistCopy{margin-top:8px}
+.bench-footnote{margin-top:13px;padding:12px 15px;border-left:2px solid #d8a65f;background:#112332;color:#8fa7b6;font-size:9px;line-height:1.8}
+@media(max-width:1050px){.circuit-workspace{grid-template-columns:1fr}.bench-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bench-side>.bench-card:last-child{grid-column:1/-1}}
+@media(max-width:650px){.bench-intro{padding:22px 18px;align-items:flex-start;flex-direction:column}.bench-live{align-self:flex-start}.bench-side{display:flex}.bench-toolbar{align-items:stretch}.bench-tool-group{width:100%}.bench-tool-group button{flex:1}.bench-board-footer{flex-direction:column}.bench-board-footer span:last-child{white-space:normal}.bench-canvas-wrap{padding:5px}}
