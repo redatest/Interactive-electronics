@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 function value(s){
- const m=String(s).trim().match(/^([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?)(meg|[tgkmunpf])?$/i);
+ const m=String(s).trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(meg|[tgkmunpf])?$/i);
  if(!m)throw Error("Valeur numérique invalide : "+s);
  const u=(m[2]||"").toLowerCase(),scale={t:1e12,g:1e9,meg:1e6,k:1e3,m:1e-3,u:1e-6,n:1e-9,p:1e-12,f:1e-15,"":1};
  return Number(m[1])*scale[u];
