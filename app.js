@@ -68,6 +68,9 @@ function drawCircuit(){
  const cap=(x,y,ref,val)=>'<g transform="translate('+x+' '+y+')"><ellipse cy="9" rx="17" ry="7" fill="#061c1b"/><rect x="-16" y="-17" width="32" height="26" rx="5" fill="url(#capBody)" stroke="#a9c4c0"/><ellipse cy="-17" rx="16" ry="5" fill="#b8c9c4" stroke="#e5ece6"/><path d="M-7 -20V-14" stroke="#f4f1db" stroke-width="3"/><path d="M-3 9V24M7 9V24" stroke="#d7c28e" stroke-width="2"/><text x="0" y="-27" text-anchor="middle" class="silk">'+ref+" · "+val+'</text></g>';
  const transistor=(x,y,ref,label,kind)=>'<g transform="translate('+x+' '+y+')"><ellipse cy="22" rx="25" ry="7" fill="#061715"/><path d="M-18 4Q-20 -13 -10 -18H10Q20 -13 18 4V18H-18Z" fill="url(#transBody)" stroke="#b5c4c0"/><path d="M0 -17V-5" stroke="#cbd5d1" stroke-width="2"/><path d="M-8 17V31M0 17V31M8 17V31" stroke="#d6c18a" stroke-width="2.5"/><text x="0" y="-26" text-anchor="middle" class="silk">'+ref+" · "+label+'</text><text x="0" y="45" text-anchor="middle" class="silk-mini">'+kind+'</text></g>';
  const pad=(x,y,label)=>'<g><circle cx="'+x+'" cy="'+y+'" r="7" fill="#d7b86e" stroke="#f6df9a" stroke-width="1.2"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="#172a24"/><text x="'+x+'" y="'+(y+19)+'" text-anchor="middle" class="silk-mini">'+label+'</text></g>';
+ const diode=(x,y,ref,label)=>'<g transform="translate('+x+' '+y+')"><path d="M-34 0H-12M12 0H34" stroke="#d8c18a" stroke-width="3"/><path d="M-12 -14L12 0L-12 14Z" fill="#d4d9d0" stroke="#f5f0d9" stroke-width="1.5"/><path d="M12 -15V15" stroke="#f5d68a" stroke-width="3"/><text x="0" y="-22" text-anchor="middle" class="silk">'+ref+' · '+label+'</text></g>';
+ const inductor=(x,y,ref,label)=>'<g transform="translate('+x+' '+y+')"><path d="M-46 0H-28M28 0H46" stroke="#d8c18a" stroke-width="3"/><path d="M-28 0a7 10 0 0 1 14 0a7 10 0 0 1 14 0a7 10 0 0 1 14 0a7 10 0 0 1 14 0" fill="none" stroke="#e4b66d" stroke-width="5"/><text x="0" y="-19" text-anchor="middle" class="silk">'+ref+' · '+label+'</text></g>';
+ const transformer=(x,y,ref,label)=>'<g transform="translate('+x+' '+y+')"><path d="M-58 0H-35M35 0H58" stroke="#d8c18a" stroke-width="3"/><path d="M-35 -25q-22 0 -22 12t22 12q-22 0 -22 12t22 12M35 -25q22 0 22 12t-22 12q22 0 22 12t-22 12" fill="none" stroke="#e6b86e" stroke-width="5"/><path d="M-5 -31V31M5 -31V31" stroke="#d4d9d0" stroke-width="3"/><text x="0" y="-40" text-anchor="middle" class="silk">'+ref+' · '+label+'</text></g>';
  let tracks="",parts="",labels="";
  const track=(d,on=true)=>'<path d="'+d+'" class="pcb-track '+(on&&active?"track-live":"")+'" />';
  if(state.kind==="bjt"){
@@ -80,9 +83,44 @@ function drawCircuit(){
   parts=resistor(205,100,"RG","100 Ω")+transistor(300,160,"Q1","IRLZ44N","N-MOS · TO-220");
   labels='<text x="85" y="125" class="silk">J1 · VDD '+fmt(v.vcc,1)+' V</text><text x="480" y="75" class="silk">J2 · DRAIN</text><text x="85" y="255" class="silk">J3 · GATE '+fmt(v.gate,1)+' V</text>'+pad(86,150,"VDD")+pad(86,190,"GND")+pad(490,190,"D");
  }else if(state.kind==="power"){
-  tracks=track("M75 150H170V100H270V140",true)+track("M310 160H410V100H510",true)+track("M270 185V230H510V190",true)+track("M75 190H170V230H270",true);
-  parts=transistor(290,160,"Q1",state.experiment==="buck"?"IRLZ44N":"MOSFET","TO-220")+cap(470,225,"C1",fmt(v.cap,1)+" µF")+resistor(440,100,"L1",fmt(v.load,0)+" Ω");
-  labels='<text x="75" y="125" class="silk">J1 · VIN '+fmt(v.vcc,1)+' V</text><text x="500" y="75" class="silk">J2 · VOUT '+fmt(voltage,2)+' V</text><text x="75" y="255" class="silk">PWM · '+fmt(v.duty,0)+' %</text>'+pad(75,150,"VIN")+pad(75,190,"GND")+pad(510,190,"OUT");
+  const labelPower=state.experiment.toUpperCase();
+  if(state.experiment==="hbridge"){
+   tracks=track("M90 105H185V72H255",true)+track("M90 215H185V248H255",true)+track("M445 72H535V105H610",true)+track("M445 248H535V215H610",true)+track("M255 72V120H445V72",true)+track("M255 248V200H445V248",true)+track("M350 120V145M350 175V200",true);
+   parts=transistor(255,72,"Q1","IRLZ44N","HIGH SIDE · A")+transistor(445,72,"Q2","IRLZ44N","HIGH SIDE · B")+transistor(255,248,"Q3","IRLZ44N","LOW SIDE · A")+transistor(445,248,"Q4","IRLZ44N","LOW SIDE · B")+resistor(350,160,"M1 · CHARGE",fmt(v.load,0)+" Ω");
+   labels='<text x="76" y="88" class="silk">J1 · +VIN '+fmt(v.vcc,1)+' V</text><text x="76" y="238" class="silk">J2 · GND</text><text x="350" y="132" text-anchor="middle" class="silk">SORTIE A / B · '+fmt(voltage,2)+' V</text><text x="350" y="286" text-anchor="middle" class="silk">COMMANDE PWM · '+fmt(v.duty,0)+' % · DEAD-TIME À PRÉVOIR</text>'+pad(90,105,"VIN")+pad(90,215,"GND")+pad(610,105,"OUT A")+pad(610,215,"OUT B");
+  }else if(state.experiment==="buck"){
+   tracks=track("M85 115H160V80H245",true)+track("M285 115H350V80H425",true)+track("M465 80H570V115H610",true)+track("M350 80V150H420V205H570V215H610",true)+track("M85 215H180V250H350V205",true)+track("M350 150V205",true);
+   parts=transistor(265,115,"Q1","IRLZ44N","MOSFET · COMMUTATION")+resistor(375,80,"L1 · INDUCTANCE","10 mH")+cap(500,205,"C1",fmt(v.cap,1)+" µF")+resistor(570,160,"RL",fmt(v.load,0)+" Ω")+diode(350,205,"D1","ROUE LIBRE");
+   labels='<text x="75" y="91" class="silk">J1 · VIN '+fmt(v.vcc,1)+' V</text><text x="565" y="91" class="silk">J2 · VOUT '+fmt(voltage,2)+' V</text><text x="82" y="240" class="silk">PWM · '+fmt(v.duty,0)+' %</text>'+pad(85,115,"VIN")+pad(85,215,"GND")+pad(610,115,"OUT");
+  }else if(state.experiment==="boost"){
+   tracks=track("M85 115H180V80H260V115",true)+track("M180 80H390V115H480",true)+track("M300 115V205H410V245H560V215H610",true)+track("M85 215H180V245H300V205",true)+track("M480 115V160H560V115H610",true);
+   parts=resistor(220,80,"L1","10 mH")+transistor(300,160,"Q1","IRLZ44N","SWITCH")+diode(435,115,"D1","BOOST")+cap(520,205,"C1",fmt(v.cap,1)+" µF")+resistor(570,160,"RL",fmt(v.load,0)+" Ω");
+   labels='<text x="75" y="91" class="silk">J1 · VIN '+fmt(v.vcc,1)+' V</text><text x="565" y="91" class="silk">J2 · VOUT '+fmt(voltage,2)+' V</text><text x="75" y="240" class="silk">PWM · '+fmt(v.duty,0)+' %</text>'+pad(85,115,"VIN")+pad(85,215,"GND")+pad(610,115,"OUT");
+  }else{
+   tracks=track("M85 115H180V80H250V115",true)+track("M285 115H340V80H410V115",true)+track("M450 115H535V160H610",true)+track("M340 80V205H420V245H560V215H610",true)+track("M85 215H180V245H340V205",true);
+   parts=transformer(265,115,"T1","Np:Ns = 2:1")+transistor(340,205,"Q1","MOSFET","PRIMARY SWITCH")+diode(470,115,"D1","FAST")+cap(550,205,"C1",fmt(v.cap,1)+" µF")+resistor(570,160,"RL",fmt(v.load,0)+" Ω");
+   labels='<text x="75" y="91" class="silk">J1 · VIN '+fmt(v.vcc,1)+' V</text><text x="570" y="91" class="silk">J2 · VOUT '+fmt(voltage,2)+' V</text><text x="75" y="240" class="silk">PWM · '+fmt(v.duty,0)+' %</text>'+pad(85,115,"VIN")+pad(85,215,"GND")+pad(610,160,"OUT");
+  }
+  $("#pcbBoardName").textContent="PCB · "+labelPower+" · "+(state.experiment==="hbridge"?"PONT MOSFET":state.experiment==="buck"?"ABAISSEUR DC/DC":state.experiment==="boost"?"ÉLÉVATEUR DC/DC":"ISOLATION FLYBACK");
+ }else{
+  if(state.experiment==="divider"){
+   tracks=track("M85 105H190V80H290",true)+track("M290 80V160H430V105H550",true)+track("M290 160V235H430V215H550",true)+track("M85 215H190V235H290",true);
+   parts=resistor(240,80,"R1",fmt(v.rb,2)+" kΩ")+resistor(430,105,"R2",fmt(v.rc,2)+" kΩ")+resistor(430,215,"RL",fmt(v.load,2)+" kΩ");
+   labels='<text x="75" y="85" class="silk">J1 · VIN '+fmt(v.vcc,1)+' V</text><text x="540" y="85" class="silk">J2 · VOUT '+fmt(voltage,2)+' V</text><text x="440" y="260" class="silk">CHARGE RL</text>'+pad(85,105,"VIN")+pad(85,215,"GND")+pad(550,160,"OUT");
+  }else if(state.experiment==="rc"){
+   tracks=track("M85 115H190V80H285V115H390V80H520",true)+track("M390 80V215H520V215H590",true)+track("M85 215H190V250H390V215",true);
+   parts=resistor(240,80,"R1",fmt(v.rb,2)+" kΩ")+cap(390,160,"C1",fmt(v.cap,1)+" µF")+resistor(520,80,"RCH",fmt(v.load,2)+" kΩ");
+   labels='<text x="75" y="92" class="silk">J1 · ÉCHELON '+fmt(v.vcc,1)+' V</text><text x="515" y="60" class="silk">J2 · VC '+fmt(voltage,2)+' V</text>'+pad(85,115,"VIN")+pad(85,215,"GND")+pad(590,215,"OUT");
+  }else if(state.experiment==="rl"){
+   tracks=track("M85 115H190V80H285V115H420V80H550",true)+track("M85 215H190V250H420V215H550",true);
+   parts=resistor(240,80,"R1",fmt(v.rb,2)+" kΩ")+inductor(420,160,"L1","10 mH")+resistor(550,160,"R2",fmt(v.rc,2)+" kΩ");
+   labels='<text x="75" y="92" class="silk">J1 · VIN '+fmt(v.vcc,1)+' V</text><text x="535" y="60" class="silk">J2 · VL '+fmt(voltage,2)+' V</text>'+pad(85,115,"VIN")+pad(85,215,"GND")+pad(550,215,"OUT");
+  }else{
+   tracks=track("M85 115H170V80H250V115H340V80H470V115H570",true)+track("M85 215H170V250H340V215H470V250H570V215",true)+track("M340 80V115M470 115V215",true);
+   parts=resistor(210,80,"R1",fmt(v.rb,2)+" kΩ")+inductor(340,160,"L1","10 mH")+cap(470,160,"C1",fmt(v.cap,1)+" µF")+resistor(570,160,"R2",fmt(v.rc,2)+" kΩ");
+   labels='<text x="75" y="92" class="silk">J1 · SOURCE '+fmt(v.vcc,1)+' V</text><text x="560" y="92" class="silk">J2 · RÉSONANCE '+fmt(voltage,2)+' V</text>'+pad(85,115,"VIN")+pad(85,215,"GND")+pad(570,215,"OUT");
+  }
+  $("#pcbBoardName").textContent="PCB · "+(state.experiment==="divider"?"DIVISEUR CHARGÉ":state.experiment==="rc"?"FILTRE / CHARGE RC":state.experiment==="rl"?"RÉSEAU RL":"RÉSONATEUR RLC");
  }else{
   tracks=track("M75 150H180V100H270V140",true)+track("M310 160H420V100H510",true)+track("M270 185V230H510V190",true)+track("M75 190H180V230H270",true);
   parts=resistor(220,100,"R1",fmt(v.rb,2)+" kΩ")+cap(440,160,"C1",fmt(v.cap,1)+" µF");
