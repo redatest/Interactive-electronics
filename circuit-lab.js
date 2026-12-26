@@ -90,7 +90,7 @@ function draw(){
   ctx.shadowColor=p.id===selected?"#45e2c2":"transparent";ctx.shadowBlur=p.id===selected?20:0;
   ctx.fillStyle="#172f42";ctx.strokeStyle=p.id===selected?"#52e5c7":"#6c91a6";ctx.lineWidth=2;
   if(p.type==="R"){ctx.beginPath();ctx.roundRect(-25,-14,50,28,5);ctx.fill();ctx.stroke();ctx.strokeStyle="#dcae62";for(let x=-14;x<=14;x+=9){ctx.beginPath();ctx.moveTo(x,-11);ctx.lineTo(x,11);ctx.stroke()}}
-  if(p.type==="V"){ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#f2bd70";ctx.font="bold 19px sans-serif";ctx.textAlign="center";ctx.fillText("＋",0,-1);ctx.fillText("−",0,15)}
+  if(p.type==="V"){ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#f2bd70";ctx.font="bold 19px sans-serif";ctx.textAlign="center";ctx.fillText("＋",-29,5);ctx.fillText("−",29,5)}
   if(p.type==="D"){ctx.beginPath();ctx.moveTo(-14,-12);ctx.lineTo(9,0);ctx.lineTo(-14,12);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(12,-14);ctx.lineTo(12,14);ctx.strokeStyle="#f3bd70";ctx.stroke();ctx.fillStyle="#f3bd70";ctx.font="10px monospace";ctx.textAlign="center";ctx.fillText("LED",0,29)}
   if(p.type==="G"){ctx.strokeStyle="#58d7bd";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-15);ctx.lineTo(0,0);ctx.moveTo(-16,0);ctx.lineTo(16,0);ctx.moveTo(-10,7);ctx.lineTo(10,7);ctx.moveTo(-4,14);ctx.lineTo(4,14);ctx.stroke()}
   ctx.restore();
