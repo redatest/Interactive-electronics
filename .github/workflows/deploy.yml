@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check app.js && node --check physics.js && node --check spice.js
+        run: node --check app.js && node --check physics.js && node --check spice.js && node --check circuit-lab.js
       - name: Verify simulation models
         run: node tests/physics.test.cjs && node tests/spice.test.cjs
       - name: Configure Pages
