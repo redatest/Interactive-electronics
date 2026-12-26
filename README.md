@@ -16,6 +16,10 @@ The shared physics module uses SI units internally and exposes transparent first
 - Guided learning, engineering challenges and fault-diagnosis exercises.
 - 2D PCB workbench: grid-based component placement, manual orthogonal copper tracks, undo and JSON layout export.
 
+## Interactive circuit workbench
+
+The free-form workbench provides a 2D breadboard-style canvas with draggable DC sources, resistors, Shockley diodes/LEDs and ground. Component terminals can be connected with wires; the connection graph is converted to a SPICE-like netlist and solved using the MNA DC operating-point engine. Component values can be edited, parts rotated or removed, and the generated netlist inspected. Animated wire highlights are enabled only when the solved network carries non-zero branch current; they are a visual cue, not a branch-resolved current-density simulation. The current component set is limited to DC sources, resistors, diodes and ground; capacitors, inductors, transient analysis, interactive oscilloscope probes and automatic breadboard contact rows are not yet implemented.
+
 ## SPICE-like DC solver
 
 The SPICE workbench includes a modified nodal analysis (MNA) operating-point solver for resistors, independent DC voltage/current sources and Shockley diodes. Diode operating points are solved iteratively with Newton-Raphson. Supported syntax: `Rname n+ n- value`, `Vname n+ n- value`, `Iname n+ n- value`, `Dname n+ n- model`, `.model name D(IS=... N=...)`, `.op`. Engineering suffixes include `k`, `meg`, `m`, `u`, `n` and `p`. This is an educational DC subset, not a complete SPICE engine: transient/AC analyses, BJT/MOSFET compact models, dependent sources, subcircuits and convergence controls are not implemented.
