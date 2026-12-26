@@ -27,7 +27,7 @@ function setView(view){
  else if(view!=="overview")renderGeneric(view);
  $("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});
 }
-function viewName(v){return ({instruments:"Instruments de mesure",troubleshoot:"Diagnostic de pannes",guided:"Parcours guidés",challenges:"Défis techniques",pcb:"Atelier PCB",spice:"Simulateur SPICE"})[v]||v}
+function viewName(v){return ({instruments:"Instruments de mesure",troubleshoot:"Diagnostic de pannes",guided:"Parcours guidés",challenges:"Défis techniques",pcb:"Atelier PCB",spice:"Simulateur SPICE",bench:"Établi libre"})[v]||v}
 function renderLab(){
  const l=labs[state.kind];$("#experimentTabs").innerHTML=l.tabs.map(([id,name])=>'<button class="experiment-tab '+(state.experiment===id?"active":"")+'" data-exp="'+id+'">'+name+'</button>').join("");
  $("#experimentTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{state.experiment=b.dataset.exp;renderLab()});
@@ -157,9 +157,25 @@ function renderCharacteristics(){
 }
 function vScale(x){return Math.max(5,x)}
 function renderGeneric(view){
- const title=viewName(view);$("#genericTitle").innerHTML=title.replace(" "," <em>");$("#genericSubtitle").textContent=({instruments:"Instruments virtuels connectés aux modèles de simulation du laboratoire.",troubleshoot:"Diagnostiquez des circuits défectueux en utilisant les instruments de mesure.",guided:"Des expériences progressives pour relier théorie, mesure et pratique.",challenges:"Mettez vos connaissances à l'épreuve sur des cas concrets.",pcb:"Espace de conception pédagogique et de visualisation des circuits."})[view]||"";
+ const title=viewName(view);$("#genericTitle").innerHTML=title.replace(" "," <em>");$("#genericSubtitle").textContent=({instruments:"Instruments virtuels connectés aux modèles de simulation du laboratoire.",troubleshoot:"Diagnostiquez des circuits défectueux en utilisant les instruments de mesure.",guided:"Des expériences progressives pour relier théorie, mesure et pratique.",challenges:"Mettez vos connaissances à l'épreuve sur des cas concrets.",pcb:"Espace de conception pédagogique et de visualisation des circuits.",bench:"Construisez un circuit réel, câblez ses composants et observez son point de fonctionnement calculé."})[view]||"";
  const root=$("#genericContent");
- if(view==="spice"){
+ if(view==="bench"){
+ root.innerHTML=`<div class="bench-intro"><div><span class="bench-kicker">LIVE CIRCUIT WORKBENCH · DC SOLVER</span><h2>Construisez. <em>Connectez.</em> Mesurez.</h2><p>Déplacez les composants, reliez leurs bornes et lancez le calcul du point de fonctionnement. Les résultats proviennent du réseau électrique que vous avez construit.</p></div><div class="bench-live"><i></i> MNA · NEWTON-RAPHSON</div></div>
+ <div class="circuit-workspace">
+  <section class="bench-board-panel">
+   <div class="bench-toolbar"><div class="bench-tool-group"><button id="addSupply" class="bench-add">＋ Alimentation</button><button id="addResistor" class="bench-add">＋ Résistance</button><button id="addLed" class="bench-add">＋ LED</button><button id="addGround" class="bench-add">＋ Masse</button></div><div class="bench-tool-group"><button id="presetBench" class="bench-utility">Circuit exemple</button><button id="removeWire" class="bench-utility">Annuler fil</button><button id="clearBench" class="bench-utility">Tout effacer</button></div></div>
+   <div class="bench-canvas-wrap"><canvas id="circuitBoard" width="1000" height="600" aria-label="Plaque de montage interactive"></canvas></div>
+   <div class="bench-board-footer"><span id="benchMessage">Cliquez sur une borne, puis sur une seconde borne pour créer un fil.</span><span>GRILLE 20 PX · DRAG & DROP</span></div>
+  </section>
+  <aside class="bench-side">
+   <section class="bench-card"><div class="bench-card-head"><span>01 / INSPECTEUR</span><b>Composant sélectionné</b></div><div id="benchInspector"><p class="bench-muted">Sélectionnez un composant sur la plaque.</p></div></section>
+   <section class="bench-card bench-solve-card"><div class="bench-card-head"><span>02 / SOLVEUR DC</span><b id="benchStatus" data-state="ok">PRÊT</b></div><div id="benchMeasurements" class="bench-measurements"></div><button id="solveBench" class="bench-solve">▶ Calculer le circuit</button></section>
+   <section class="bench-card"><div class="bench-card-head"><span>03 / NETLIST</span><button id="benchNetlistToggle" class="bench-utility">Afficher / masquer</button></div><div id="benchNetlistWrap" class="hidden"><pre id="benchNetlist"></pre><button id="benchNetlistCopy" class="bench-utility">Copier la netlist</button></div><p class="bench-muted">Le solveur MNA calcule les tensions nodales et les courants des branches à partir des connexions physiques du montage.</p></section>
+  </aside>
+ </div>
+ <div class="bench-footnote">Modèle actuel : sources DC indépendantes, résistances et diodes Shockley. Les fils relient les nœuds ; une masse explicite est nécessaire. Les modèles dynamiques (condensateurs, inductances et transitoires) seront ajoutés au moteur ensuite.</div>`;
+ initCircuitWorkbench();
+ } else if(view==="spice"){
  root.innerHTML=`<div class="spice-layout">
  <div class="panel spice-editor"><div class="panel-title"><div><span class="panel-icon">∑</span><b>Netlist SPICE · point de fonctionnement DC</b></div><span class="available">MNA + NEWTON</span></div>
  <div class="spice-pad"><label for="spiceNetlist">Netlist (une instruction par ligne)</label><textarea id="spiceNetlist" spellcheck="false">* Diviseur resistif 10 V
