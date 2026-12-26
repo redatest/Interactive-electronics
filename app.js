@@ -127,6 +127,7 @@ function startScopeAnimation(){
 }
 
 function updateSimulation(){
+ drawCircuit();
  const r=calculate();$("#meterGrid").innerHTML=r.meters.map(m=>'<div class="meter"><small>'+m[0]+'</small><b>'+m[1]+'</b><span>'+m[2]+'</span></div>').join("");
  $("#equationContent").innerHTML=r.formula.map(f=>'<div class="equation-item"><small>'+f[0]+'</small><b>'+f[1]+'</b><p>Résultat : '+f[2]+'</p></div>').join("");
  const insightTitle=state.kind==="bjt"?"Transistor bipolaire":state.kind==="mosfet"?"Canal MOSFET":state.kind==="power"?"Transfert d'énergie":"Réponse du circuit";
