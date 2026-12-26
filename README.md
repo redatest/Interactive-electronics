@@ -22,7 +22,7 @@ The free-form workbench provides a 2D breadboard-style canvas with draggable DC 
 
 ## SPICE-like DC solver
 
-The SPICE workbench includes a modified nodal analysis (MNA) operating-point solver for resistors, independent DC voltage/current sources and Shockley diodes. Diode operating points are solved iteratively with Newton-Raphson. Supported syntax: `Rname n+ n- value`, `Vname n+ n- value`, `Iname n+ n- value`, `Dname n+ n- model`, `.model name D(IS=... N=...)`, `.op`. Engineering suffixes include `k`, `meg`, `m`, `u`, `n` and `p`. This is an educational DC subset, not a complete SPICE engine: transient/AC analyses, BJT/MOSFET compact models, dependent sources, subcircuits and convergence controls are not implemented.
+The SPICE workbench includes a modified nodal analysis (MNA) operating-point solver for resistors, independent DC voltage/current sources and Shockley diodes. Diode operating points are solved iteratively with Newton-Raphson. Supported DC syntax: `Rname n+ n- value`, `Vname n+ n- value`, `Iname n+ n- value`, `Dname n+ n- model`, `.model name D(IS=... N=...)`, `.op`. A separate linear transient engine supports R/C/L and independent DC sources with `.tran step stop`, using backward-Euler integration and node-voltage traces. Engineering suffixes include `k`, `meg`, `m`, `u`, `n` and `p`. This is an educational DC subset, not a complete SPICE engine: transient/AC analyses, BJT/MOSFET compact models, dependent sources, subcircuits and convergence controls are not implemented.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step or backend is required. The application loads `physics.js` before `app.js`.
