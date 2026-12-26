@@ -19,6 +19,7 @@ const fmt=(n,d=2)=>Number.isFinite(n)?n.toFixed(d):"—";
 let scopeRAF=0,scopeLast=0,scopeTime=0,scopeRunning=true,activeProbe="";
 function calculate(){return window.ElectronicsPhysics.solve(state.kind,state.experiment,state.values)}
 function setView(view){
+ if(state.view==="bench"&&view!=="bench")window.stopCircuitWorkbench?.();
  if(!labs[view]&&scopeRAF){cancelAnimationFrame(scopeRAF);scopeRAF=0;}
  state.view=view;$$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
  $("#overviewView").classList.toggle("hidden",view!=="overview");$("#labView").classList.toggle("hidden",!labs[view]);$("#genericView").classList.toggle("hidden",view==="overview"||!!labs[view]);
