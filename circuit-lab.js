@@ -83,7 +83,7 @@ function draw(){
   const a=pin(parts.find(p=>p.id===w.a.id),w.a.pin),b=pin(parts.find(p=>p.id===w.b.id),w.b.pin);
   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(a.x+(b.x-a.x)*.5,a.y);ctx.lineTo(a.x+(b.x-a.x)*.5,b.y);ctx.lineTo(b.x,b.y);
   ctx.strokeStyle="#d5a45e";ctx.lineWidth=4;ctx.lineJoin="round";ctx.stroke();
-  if(solution){ctx.save();ctx.setLineDash([5,10]);ctx.lineDashOffset=-phase*24;ctx.strokeStyle="#55e4c4";ctx.lineWidth=2;ctx.stroke();ctx.restore()}
+  if(solution&&solution.res.branches.some(b=>Math.abs(b.current)>1e-7)){ctx.save();ctx.setLineDash([5,10]);ctx.lineDashOffset=-phase*24;ctx.strokeStyle="#55e4c4";ctx.lineWidth=2;ctx.stroke();ctx.restore()}
  });
  parts.forEach(p=>{
   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle*Math.PI/180);
@@ -102,6 +102,7 @@ function draw(){
 }
 function point(e){const r=canvas().getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
 function start(){
+ if(raf)cancelAnimationFrame(raf);raf=0;last=0;
  const c=canvas();if(!c)return;
  c.onpointerdown=e=>{
   const q=point(e),terminal=nearest(q.x,q.y);
@@ -127,4 +128,5 @@ function start(){
  const tick=now=>{if(!last)last=now;phase+=(now-last)/1000;last=now;if(solution){draw()}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
 }
 window.initCircuitWorkbench=start;
+window.stopCircuitWorkbench=function(){if(raf)cancelAnimationFrame(raf);raf=0;};
 })();
