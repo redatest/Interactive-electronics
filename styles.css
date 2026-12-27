@@ -125,3 +125,14 @@ body{background:radial-gradient(ellipse at 78% 0%,#15334a 0,transparent 34%),var
 .pcb-stage{position:relative;padding:28px 16px 10px!important;background:radial-gradient(ellipse at 50% 42%,#1a3441 0,#0a1723 72%)!important;overflow:hidden}.pcb-board-meta{position:absolute;left:16px;right:16px;top:9px;display:flex;justify-content:space-between;color:#8ba5b5;font:8px var(--mono);letter-spacing:.6px}.pcb-board-meta span:last-child{color:#62d8b6}.pcb-stage #circuitSvg{width:100%;height:auto;max-height:370px;filter:drop-shadow(0 13px 18px #0006)}.pcb-track{fill:none;stroke:#d1a75e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.88}.pcb-track:after{content:""}.pcb-track.track-live{stroke:#b7f58c;stroke-width:6;filter:drop-shadow(0 0 4px #a8ff7a);stroke-dasharray:7 9;animation:pcbCurrent .65s linear infinite}.silk{fill:#e0e8c9;font:9px var(--mono);letter-spacing:.2px}.silk-mini{fill:#b6d0b3;font:7px var(--mono)}.pcb-silk-brand{fill:#b5d4b4;font:7px var(--mono);letter-spacing:1px}.schematic-mode{background:#0a1724!important;padding-top:14px!important}.schematic-mode .pcb-board-meta{display:none}
 @keyframes pcbCurrent{to{stroke-dashoffset:-32}}
 @media(max-width:650px){.pcb-stage{padding:28px 3px 8px!important}.pcb-stage #circuitSvg{max-height:280px}.pcb-board-meta{font-size:7px}.view-switch button{padding:6px 7px;font-size:7px}}
+
+/* Net-aware copper: distinguish electrical potentials instead of glowing every route alike. */
+.pcb-track{fill:none;stroke:#c49a55;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.94;filter:drop-shadow(0 1px 1px #061b18)}
+.pcb-track.net-vplus{stroke:#e4a85e}
+.pcb-track.net-gnd{stroke:#9aaeb7}
+.pcb-track.net-switch{stroke:#e4d477;stroke-dasharray:5 2}
+.pcb-track.net-vout{stroke:#56d6b5}
+.pcb-track.net-signal{stroke:#c49a55}
+.pcb-track.track-live{animation:none}
+.pcb-net-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:2px 0 8px;color:#a9bdca;font:8px var(--mono)}
+.pcb-net-legend span{display:inline-flex;align-items:center;gap:5px}.pcb-net-legend i{width:13px;height:4px;border-radius:4px;display:inline-block}.pcb-net-legend .vin{background:#e4a85e}.pcb-net-legend .gnd{background:#9aaeb7}.pcb-net-legend .sw{background:#e4d477}.pcb-net-legend .out{background:#56d6b5}
